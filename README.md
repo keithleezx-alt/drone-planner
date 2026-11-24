@@ -102,3 +102,22 @@ Full task briefs and resources are in `docs/`.
 - Understand before you copy. If you use the reference repo, retype and explain it.
 
 > Run the benchmark as a module: `python -m benchmarks.compare`
+
+---
+
+## ROS Simulation Sprint (7–30 Dec 2026)
+
+Branch: `ROS-Simulation`. The planners leave the text maps and drive a
+simulated drone: install ROS 2 Jazzy + Gazebo Harmonic + PX4, fly the drone
+from ROS 2, then use A\* as the global planner to explore an unknown world
+until 95% of it is mapped. No hardware needed.
+
+| Week | Dates          | Theme                                        | Gate                                           |
+|------|----------------|----------------------------------------------|------------------------------------------------|
+| 1    | 7–11 Dec       | Install ROS 2, Gazebo, PX4; build a test world | Drone appears in Gazebo, topics in ROS 2      |
+| 2    | 14–18 Dec      | Fly from ROS 2; lidar occupancy mapper       | 5 m square flown from code, `/map` fills in    |
+| 3    | 21–24 Dec      | A\* global planner on the live map; frontiers | 3 goals reached, planning under 0.5 s          |
+| 4    | 28–30 Dec      | Frontier exploration driven by A\*            | 95% mapped, drone returns home, demo Wed 30 Dec |
+
+Full plan, install commands, backlog and risks:
+[`docs/ros-simulation.md`](docs/ros-simulation.md).
