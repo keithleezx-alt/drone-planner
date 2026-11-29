@@ -15,20 +15,69 @@ import random
 
 
 def rrt(grid, start, goal, step=1.0, max_iters=5000, goal_bias=0.05):
-    """Grow an RRT from start toward goal in continuous 2D.
+    height=len(grid)
+    width=len(grid[0])
 
-    Return a list of (x, y) points from start to goal, or None.
+    start=(float(start[0]),float(start[1]))
+    goal=(float(goal[0]),float(goal[1]))
 
-    TODO (Week 6):
-      - sample a random point (with goal_bias chance, sample the goal)
-      - find the nearest node in the tree
-      - steer from it toward the sample by `step`
-      - if the new point and edge are collision-free, add it to the tree
-      - stop when you get within `step` of the goal
-    Hint: keep nodes as a list and a parent dict for path reconstruction.
-    """
-    raise NotImplementedError("Week 6: implement rrt()")
+    def collision_free(point):
+        x,y=point
+        if not (0<=x<width and 0<=y<height):
+            return False
+        return grid[int(y)][int(x)]==0
 
+    def edge_free(a,b):
+        distance=math.dist(a,b)
+        samples=max(1,math.ceil(distance/0.25))
+        for i in range (samples+1):
+            t=i/samples
+            point=(a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1]))
+            if not (collision_free(point)):
+                return False
+        return True
+
+    if step<=0 or max_iters<0:
+        raise ValueError("step must be positive and iterations non-negative")
+    if not collision_free(start) or not collision_free(goal):
+        return None 
+
+    nodes=[start]
+    parent={start:None}
+    def reconstruct_path(node):
+        path=[]
+        while node is not None:
+            path.append(node)
+            node=parent[node]
+        return list(reversed(path))
+
+    if (start==goal):
+        return [start]
+
+    for _ in range(max_iters):
+        if random.random()<goal_bias:
+            sample=goal
+        else:
+            sample=(random.uniform(0,width-1e-6),random.uniform(0,height-1e-6))
+
+        nearest=min(nodes,key=lambda node: math.dist(node,sample))
+        distance=math.dist(nearest,sample)
+        if distance==0:
+            continue
+
+        travel=min(step,distance)
+        new_node=(nearest[0]+(sample[0]-nearest[0])*travel/distance,nearest[1]+(sample[1]-nearest[1])*travel/distance)
+        if not collision_free(new_node):
+            continue
+        if not edge_free(nearest,new_node):
+            continue
+        nodes.append(new_node)
+        parent[new_node]=nearest
+        if math.dist(new_node,goal)<=step:
+            if edge_free(new_node,goal):
+                parent[goal]=new_node
+                return reconstruct_path(goal)
+    return None
 
 def rrt_star(grid, start, goal, step=1.0, max_iters=5000, radius=2.0):
     """RRT* — like RRT but rewire nearby nodes to lower-cost parents.
