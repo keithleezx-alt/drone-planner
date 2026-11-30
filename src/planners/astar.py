@@ -26,7 +26,7 @@ def heuristic(a, b, connectivity=4):
     deltaRow = abs(a[0] - b[0])
     deltaCol = abs(a[1] - b[1])
     if connectivity == 4:
-        deltaRow + deltaCol
+        return deltaRow + deltaCol
     return min(deltaRow, deltaCol) * (2 ** 0.5) + abs(deltaRow - deltaCol)
 
 def astar(grid, start, goal, connectivity=4):
