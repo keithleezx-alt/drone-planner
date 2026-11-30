@@ -25,11 +25,6 @@ def dijkstra(grid, start, goal, connectivity=4):
     """Find a lowest-cost path from start to goal.
 
     Return a list of cells, or None if unreachable.
-
-    TODO (Week 4):
-      - frontier = heapq of (cost_so_far, cell)
-      - cost_so_far dict, came_from dict
-      - relax neighbors: if new cost is cheaper, update and push
     """
     frontier = [(0, start)]
     cost_so_far = dict()
@@ -48,3 +43,28 @@ def dijkstra(grid, start, goal, connectivity=4):
             cost_so_far[neighborCell] = newCost
             heapq.heappush(frontier, (newCost, neighborCell))
     return reconstruct_path(came_from, goal)
+
+def dijkstra_benchmark(grid, start, goal, connectivity=4):
+    """Find a lowest-cost path from start to goal.
+
+    Return a list of cells, or None if unreachable, as well as the number of nodes expanded.
+    """
+    frontier = [(0, start)]
+    cost_so_far = dict()
+    came_from = dict()
+    cost_so_far[start] = 0
+    came_from[start] = None
+    nodes_expanded = 0
+    while (len(frontier) > 0) and (goal not in came_from):
+        currentCost, currentCell = heapq.heappop(frontier)
+        if currentCost != cost_so_far[currentCell]:
+            continue
+        nodes_expanded += 1
+        for neighborCell in neighbors(grid, currentCell, connectivity):
+            newCost = currentCost + cost(grid, currentCell, neighborCell)
+            if (neighborCell in came_from) and cost_so_far[neighborCell] <= newCost:
+                continue
+            came_from[neighborCell] = currentCell
+            cost_so_far[neighborCell] = newCost
+            heapq.heappush(frontier, (newCost, neighborCell))
+    return (reconstruct_path(came_from, goal), nodes_expanded)

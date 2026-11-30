@@ -60,13 +60,9 @@ def neighbors(
             neighborCells.append((neighborX, neighborY))
     return neighborCells
     """Return valid neighbor cells of `cell`.
-
-    TODO (Week 3):
       - connectivity == 4: up, down, left, right
       - connectivity == 8: also the four diagonals
-      - only return cells that are in bounds AND free
-    Hint: build the list of candidate offsets, add them to (r, c),
-    then filter with is_free().
+      - only returns cells that are in bounds AND free
     """
 
 

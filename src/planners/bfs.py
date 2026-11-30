@@ -12,6 +12,10 @@ from collections import deque
 from src.grid.grid import neighbors
 
 def reconstruct_path(came_from, goal):
+    """Reconstructs the path in a shortest path algorithm, given a came_from array describing the previous node in the path for each node.
+
+    Returns a list of cells [start, ..., goal].
+    """
     if (goal not in came_from):
         return None
     path = []
@@ -21,17 +25,9 @@ def reconstruct_path(came_from, goal):
     return path[::-1]
 
 def bfs(grid, start, goal, connectivity=4):
-    """Find a shortest path from start to goal using BFS.
+    """Finds a shortest path from start to goal using BFS.
 
-    Return a list of cells [start, ..., goal], or None if no path exists.
-
-    TODO (Week 4):
-      - use a deque as the frontier (FIFO)
-      - keep a `came_from` dict mapping each visited cell to the cell you
-        reached it from (start maps to None)
-      - when you pop the goal, reconstruct the path by walking came_from back
-    Hint: write a small reconstruct_path(came_from, goal) helper — you'll reuse
-    it in dijkstra and astar.
+    Returns a list of cells [start, ..., goal], or None if no path exists.
     """
     frontier = deque([start])
     came_from = dict()
@@ -44,3 +40,22 @@ def bfs(grid, start, goal, connectivity=4):
             came_from[neighborCell] = currentCell
             frontier.append(neighborCell)
     return reconstruct_path(came_from, goal)
+
+def bfs_benchmark(grid, start, goal, connectivity=4):
+    """Finds a shortest path from start to goal using BFS.
+
+    Returns a list of cells [start, ..., goal], along with the number of nodes expanded.
+    """
+    frontier = deque([start])
+    came_from = dict()
+    came_from[start] = None
+    nodes_expanded = 0
+    while (len(frontier) > 0) and (goal not in came_from):
+        currentCell = frontier.popleft()
+        nodes_expanded += 1
+        for neighborCell in neighbors(grid, currentCell, connectivity):
+            if (neighborCell in came_from):
+                continue
+            came_from[neighborCell] = currentCell
+            frontier.append(neighborCell)
+    return (reconstruct_path(came_from, goal), nodes_expanded)

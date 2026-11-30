@@ -2,10 +2,9 @@
 
 Runs each planner on each map and prints a comparison table.
 
-TODO (Week 7):
-  - load each map in maps/
-  - run bfs, dijkstra, astar on it; time each with time.perf_counter()
-  - print a table: planner | map | path length | nodes expanded | seconds
+  - loads each map in maps/
+  - runs bfs, dijkstra, astar on it; times each with time.perf_counter()
+  - prints a table: planner | map | path length | nodes expanded | seconds
 """
 
 import time  # noqa: F401

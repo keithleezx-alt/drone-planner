@@ -18,10 +18,7 @@ from src.planners.dijkstra import reconstruct_path
 def heuristic(a, b, connectivity=4):
     """Estimate the distance from a to b.
 
-    TODO (Week 5):
-      - 4-connected: Manhattan distance |dr| + |dc|
-      - 8-connected: octile or Euclidean distance
-    Keep it admissible (never larger than the true remaining cost).
+    Distance is admissible (never larger than the true remaining cost).
     """
     deltaRow = abs(a[0] - b[0])
     deltaCol = abs(a[1] - b[1])
@@ -32,12 +29,7 @@ def heuristic(a, b, connectivity=4):
 def astar(grid, start, goal, connectivity=4):
     """Find an optimal path using A*.
 
-    Return (path, nodes_expanded) so you can compare against Dijkstra.
-
-    TODO (Week 5):
-      - frontier = heapq of (f = g + h, cell)
-      - track g (cost so far) and came_from
-      - count how many nodes you pop/expand
+    Returns (path, nodes_expanded).
     """
     expandedNodes = 0
     frontier = [(heuristic(start, goal), start)]
