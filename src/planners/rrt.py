@@ -23,23 +23,23 @@ def rrt(grid, start, goal, step=1.0, max_iters=5000, goal_bias=0.05):
 
     def collision_free(point):
         x,y=point
-        if not (0<=x<width and 0<=y<height):
+        if not (0<=x<width and 0<=y<height): #ensure point is within grid in the first place
             return False
-        return grid[int(y)][int(x)]==0
+        return grid[int(y)][int(x)]==0 #check if cell free
 
     def edge_free(a,b):
         distance=math.dist(a,b)
         samples=max(1,math.ceil(distance/0.25))
         for i in range (samples+1):
             t=i/samples
-            point=(a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1]))
+            point=(a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])) #check if intervals along the edge is free, (but not cld have some thats obstacle but missed out)
             if not (collision_free(point)):
                 return False
         return True
 
     if step<=0 or max_iters<0:
         raise ValueError("step must be positive and iterations non-negative")
-    if not collision_free(start) or not collision_free(goal):
+    if not collision_free(start) or not collision_free(goal): #start and goal needs to be free
         return None 
 
     nodes=[start]
@@ -55,12 +55,12 @@ def rrt(grid, start, goal, step=1.0, max_iters=5000, goal_bias=0.05):
         return [start]
 
     for _ in range(max_iters):
-        if random.random()<goal_bias:
+        if random.random()<goal_bias: #steer towards goal
             sample=goal
         else:
-            sample=(random.uniform(0,width-1e-6),random.uniform(0,height-1e-6))
+            sample=(random.uniform(0,width-1e-6),random.uniform(0,height-1e-6)) #give random point
 
-        nearest=min(nodes,key=lambda node: math.dist(node,sample))
+        nearest=min(nodes,key=lambda node: math.dist(node,sample)) #find the nearest node from sample
         distance=math.dist(nearest,sample)
         if distance==0:
             continue
@@ -71,7 +71,7 @@ def rrt(grid, start, goal, step=1.0, max_iters=5000, goal_bias=0.05):
             continue
         if not edge_free(nearest,new_node):
             continue
-        nodes.append(new_node)
+        nodes.append(new_node) #make a new node toward sample from existing node
         parent[new_node]=nearest
         if math.dist(new_node,goal)<=step:
             if edge_free(new_node,goal):
