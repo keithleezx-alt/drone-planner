@@ -1,4 +1,66 @@
 # Drone Planner Sprint — Intern Workspace
+start is top left, goal is bottom right
+
+connectivity 4: each planner run once on each map
+bfs           simple.txt    14               46               0.000207
+dijkstra      simple.txt    14               46               0.000261
+astar         simple.txt    14               40               0.000155
+bfs           maze.txt      18               24               0.000064
+dijkstra      maze.txt      18               26               0.000135
+astar         maze.txt      18               20               0.000072
+bfs           open.txt      10               32               0.000110
+dijkstra      open.txt      10               32               0.000099
+astar         open.txt      10               32               0.000121
+
+connectivity 4: each planner run 100 times on each map and obtain average
+planner       map           path length      nodes expanded   time
+----------------------------------------------------------------------------------------------------
+bfs           simple.txt    14               46               0.000095
+dijkstra      simple.txt    14               46               0.000110
+astar         simple.txt    14               40               0.000095
+bfs           maze.txt      18               24               0.000034
+dijkstra      maze.txt      18               26               0.000046
+astar         maze.txt      18               20               0.000047
+bfs           open.txt      10               32               0.000048
+dijkstra      open.txt      10               32               0.000059
+astar         open.txt      10               32               0.000091
+
+connectivity 8: each planner run once on each map
+planner       map           path length      nodes expanded   time
+----------------------------------------------------------------------------------------------------
+bfs           simple.txt    9                45               0.000196
+dijkstra      simple.txt    9                46               0.000184
+astar         simple.txt    9                16               0.000132
+bfs           maze.txt      16               28               0.000100
+dijkstra      maze.txt      16               31               0.000124
+astar         maze.txt      16               18               0.000086
+bfs           open.txt      7                32               0.000196
+dijkstra      open.txt      7                32               0.000135
+astar         open.txt      7                17               0.000102
+
+connectivity 8: each planner run 100 times on each map and obtain average
+planner       map           path length      nodes expanded   time
+----------------------------------------------------------------------------------------------------
+bfs           simple.txt    9                45               0.000122
+dijkstra      simple.txt    9                46               0.000147
+astar         simple.txt    9                16               0.000074
+bfs           maze.txt      16               28               0.000066
+dijkstra      maze.txt      16               31               0.000103
+astar         maze.txt      16               18               0.000059
+bfs           open.txt      7                32               0.000093
+dijkstra      open.txt      7                32               0.000101
+astar         open.txt      7                17               0.000078
+
+conclusion:
+For connectivity 4:
+-bfs is most efficient as shorter runtime
+-astar expanded less nodes, but this did not translate into faster execution
+-could be because bfs has little calculation, while astar has additional heuristic calculation
+For connectivity 8:
+-astar is most efficient, not only does it achieve shortest runtime, it expands less nodes
+-path length decreased when diagonal movement allowed
+
+-dijkstra did not consistently outperform bfs, could be because movement costs does not differ much, dq added overheads
 
 jingyi has been here :)
 Welcome. Over 7 weeks you'll build a 2D path planner from scratch — command line
