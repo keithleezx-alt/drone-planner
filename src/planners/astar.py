@@ -56,7 +56,42 @@ def reconstruct_path(came_from, goal):
   return path
 
 
-def astar(grid, start, goal, connectivity=4):
+def astar(grid, start, goal, connectivity=4): 
+    """Find an optimal path using A*.
+
+    Return (path, nodes_expanded) so you can compare against Dijkstra.
+
+    TODO (Week 5):
+      - frontier = heapq of (f = g + h, cell)
+      - track g (cost so far) and came_from
+      - count how many nodes you pop/expand
+    """
+    nodes_expanded=0
+    frontier=[]
+    heapq.heappush(frontier,(heuristic(start, goal,connectivity),0,start)) #sorts by heuristic 
+    came_from={start: None}
+    cost_so_far={start:0}
+    while frontier:
+      f_cost,current_cost, current=heapq.heappop(frontier)
+      if current_cost>cost_so_far[current]:
+
+        continue
+      nodes_expanded+=1
+
+      if current==goal:
+        return reconstruct_path(came_from, goal),nodes_expanded
+      for next_cell in neighbors(grid, current, connectivity):
+        new_cost=cost_so_far[current]+cost(grid, current, next_cell)
+        new_f=new_cost+heuristic(next_cell,goal,connectivity) #same as dijkstra, extra heuristic
+        if next_cell not in cost_so_far or new_cost< cost_so_far[next_cell]:
+          cost_so_far[next_cell]=new_cost
+          came_from[next_cell]=current
+          heapq.heappush(frontier,(new_f,new_cost,next_cell))
+          
+    
+    return None, nodes_expanded
+
+def astar_benchmark(grid, start, goal, connectivity=4): #same
     """Find an optimal path using A*.
 
     Return (path, nodes_expanded) so you can compare against Dijkstra.
